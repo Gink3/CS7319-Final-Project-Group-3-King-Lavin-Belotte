@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Warehouse Inventory System{% endblock %}
+
+{% block content %}
+<div class="reports-page">
+    <h2>Reports & Analytics</h2>
+    
+    <div class="reports-section">
+        <p class="summary-text">{{ summary_text }}</p>
+    </div>
+
+    <div class="reports-section">
+        <h3>Inventory by Category</h3>
+        {% if category_data %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Products</th>
+                        <th>Units On Hand</th>
+                        <th>Inventory Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in category_data %}
+                    <tr>
+                        <td>{{ category.category }}</td>
+                        <td>{{ category.products }}</td>
+                        <td>{{ category.units }}</td>
+                        <td>${{ "%.2f"|format(category.value) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No inventory data available.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,38 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.mypy_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments & local tooling
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+
+# Distribution / build outputs
+build/
+dist/
+*.egg-info/
+
+# Local data & logs
+*.log
+*.sqlite3
+*.db
+
+# OS / editor files
+Thumbs.db
+*.swp
+
+

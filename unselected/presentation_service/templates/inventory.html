@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory - Warehouse Inventory System{% endblock %}
+
+{% block content %}
+<div class="inventory-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Inventory</h2>
+        <a href="{{ url_for('create_inventory_item') }}" class="btn btn-primary">Add Inventory Item</a>
+    </div>
+    
+    {% if inventory %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Product Name</th>
+                    <th>Quantity On Hand</th>
+                    <th>Quantity Reserved</th>
+                    <th>Available</th>
+                    <th>Location</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in inventory %}
+                <tr>
+                    <td>{{ item.sku }}</td>
+                    <td>{{ item.product_name }}</td>
+                    <td>{{ item.amt }}</td>
+                    <td>0</td>
+                    <td>{{ item.amt }}</td>
+                    <td>{{ item.loc or '-' }}</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="showAdjustForm('{{ item.sku }}')">Adjust</button>
+                        <form method="POST" action="{{ url_for('delete_inventory_item', item_id=item.id) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this inventory item?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No inventory items found.</p>
+    {% endif %}
+
+    <!-- Adjustment Form Modal -->
+    <div id="adjustModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdjustForm()">&times;</span>
+            <h3>Adjust Inventory</h3>
+            <form method="POST" action="{{ url_for('adjust_inventory') }}">
+                <input type="hidden" id="adjust_sku" name="sku">
+                <div class="form-group">
+                    <label for="delta">Adjustment Amount *</label>
+                    <input type="number" id="delta" name="delta" required>
+                    <small>Positive for increase, negative for decrease</small>
+                </div>
+                <div class="form-group">
+                    <label for="reason">Reason *</label>
+                    <textarea id="reason" name="reason" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="performed_by">Performed By</label>
+                    <input type="text" id="performed_by" name="performed_by" value="system">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Adjustment</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeAdjustForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function showAdjustForm(sku) {
+    document.getElementById('adjust_sku').value = sku;
+    document.getElementById('adjustModal').style.display = 'block';
+}
+
+function closeAdjustForm() {
+    document.getElementById('adjustModal').style.display = 'none';
+}
+</script>
+{% endblock %}
+

@@ -1,0 +1,7 @@
+{
+  "app_name": "Warehouse Inventory System",
+  "logic_service_base_url": "http://localhost:9001",
+  "request_timeout_seconds": 10.0,
+  "feature_toggles": {}
+}
+
